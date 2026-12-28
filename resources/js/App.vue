@@ -14,69 +14,73 @@
         </div>
 
         <!-- Форма заявки -->
-        <form action="" method="post" novalidate @submit.prevent="btnSubmit()">
-            <div class="mb-3">
-                <div class="field">
-                    <input
-                        :disabled="isLoading"
-                        type="text"
-                        class="input required"
-                        :class="{ 'input-error': errors.name }"
-                        placeholder=" "
-                        id="name"
-                        v-model="name"
-                    />
-                    <label for="name">Имя</label>
-                </div>
-                <p class="error-text" v-if="errors.name">{{ errors.name }}</p>
+
+        <div class="mb-3">
+            <div class="field">
+                <input
+                    :disabled="isLoading"
+                    type="text"
+                    class="input required"
+                    :class="{ 'input-error': errors.name }"
+                    placeholder=" "
+                    id="name"
+                    v-model="name"
+                />
+                <label for="name">Имя</label>
             </div>
-            <div class="mb-3">
-                <div class="field">
-                    <input
-                        :disabled="isLoading"
-                        type="tel"
-                        class="input required"
-                        :class="{ 'input-error': errors.phone }"
-                        placeholder=" "
-                        id="phone"
-                        v-model="phone"
-                    />
-                    <label for="phone">Телефон</label>
-                </div>
-                <p class="error-text" v-if="errors.phone">{{ errors.phone }}</p>
+            <p class="error-text" v-if="errors.name">{{ errors.name }}</p>
+        </div>
+        <div class="mb-3">
+            <div class="field">
+                <input
+                    :disabled="isLoading"
+                    type="tel"
+                    class="input required"
+                    :class="{ 'input-error': errors.phone }"
+                    placeholder=" "
+                    id="phone"
+                    v-model="phone"
+                />
+                <label for="phone">Телефон</label>
             </div>
-            <div class="mb-3">
-                <div class="field">
-                    <input
-                        :disabled="isLoading"
-                        type="email"
-                        class="input required"
-                        :class="{ 'input-error': errors.email }"
-                        placeholder=" "
-                        id="email"
-                        v-model="email"
-                    />
-                    <label for="email">Email</label>
-                </div>
-                <p class="error-text" v-if="errors.email">{{ errors.email }}</p>
+            <p class="error-text" v-if="errors.phone">{{ errors.phone }}</p>
+        </div>
+        <div class="mb-3">
+            <div class="field">
+                <input
+                    :disabled="isLoading"
+                    type="email"
+                    class="input required"
+                    :class="{ 'input-error': errors.email }"
+                    placeholder=" "
+                    id="email"
+                    v-model="email"
+                />
+                <label for="email">Email</label>
             </div>
-            <div class="mb-3">
-                <div class="field">
-                    <input
-                        :disabled="isLoading"
-                        type="text"
-                        class="input"
-                        placeholder=" "
-                        id="success"
-                        v-model="success"
-                    />
-                    <label for="success">Код</label>
-                </div>
+            <p class="error-text" v-if="errors.email">{{ errors.email }}</p>
+        </div>
+        <div class="mb-3">
+            <div class="field">
+                <input
+                    :disabled="isLoading"
+                    type="text"
+                    class="input"
+                    placeholder=" "
+                    id="success"
+                    v-model="success"
+                />
+                <label for="success">Код</label>
             </div>
-            <button class="btn" type="submit" :disabled="isLoading">
-                Оставить заявку
-            </button>
-        </form>
+        </div>
+        <button
+            class="btn"
+            type="button"
+            @click="btnSubmit"
+            :disabled="isLoading"
+        >
+            Оставить заявку
+        </button>
     </div>
 </template>
 <script>
